@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FileText, Search, TrendingUp, Users, Calendar, Loader2 } from 'lucide-react';
+import { SkeletonContent } from './Skeleton';
 import { generateSEOContent } from '../services/contentGenerator';
 
 const ContentGenerator = ({ niche, userInputs }) => {
@@ -25,11 +26,12 @@ const ContentGenerator = ({ niche, userInputs }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="text-center">
-          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-accent" />
-          <p className="text-dark-text-secondary">Generating SEO-optimized content...</p>
+      <div className="space-y-4 animate-fade-in">
+        <div className="flex items-center space-x-2 mb-6">
+          <Loader2 className="w-5 h-5 animate-spin text-accent" />
+          <h2 className="text-xl font-semibold">Generating SEO-optimized content...</h2>
         </div>
+        <SkeletonContent />
       </div>
     );
   }

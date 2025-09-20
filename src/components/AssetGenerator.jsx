@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Mail, PresentationChart, Globe, Download, Eye, Loader2 } from 'lucide-react';
+import { FileText, Mail, Presentation, Globe, Download, Eye, Loader2 } from 'lucide-react';
+import { SkeletonPlaybook } from './Skeleton';
 import { generateMarketingAssets } from '../services/assetGenerator';
 
 const AssetGenerator = ({ niche, userInputs }) => {
@@ -25,11 +26,12 @@ const AssetGenerator = ({ niche, userInputs }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="text-center">
-          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-accent" />
-          <p className="text-dark-text-secondary">Generating your marketing assets...</p>
+      <div className="space-y-4 animate-fade-in">
+        <div className="flex items-center space-x-2 mb-6">
+          <Loader2 className="w-5 h-5 animate-spin text-accent" />
+          <h2 className="text-xl font-semibold">Generating your marketing assets...</h2>
         </div>
+        <SkeletonPlaybook />
       </div>
     );
   }
@@ -45,7 +47,7 @@ const AssetGenerator = ({ niche, userInputs }) => {
   const assetTypes = [
     { id: 'landing-page', label: 'Landing Page', icon: Globe, description: 'Complete landing page copy' },
     { id: 'email-sequence', label: 'Email Sequence', icon: Mail, description: '5-part nurture sequence' },
-    { id: 'pitch-deck', label: 'Pitch Deck', icon: PresentationChart, description: 'Partner outreach deck' },
+    { id: 'pitch-deck', label: 'Pitch Deck', icon: Presentation, description: 'Partner outreach deck' },
     { id: 'lead-capture', label: 'Lead Capture', icon: FileText, description: 'Form and follow-up copy' },
   ];
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Book, Target, Users, DollarSign, Calendar, CheckCircle, Loader2 } from 'lucide-react';
+import { SkeletonPlaybook } from './Skeleton';
 import { generatePlaybook } from '../services/playbookGenerator';
 
 const PlaybookGenerator = ({ niche, userInputs }) => {
@@ -25,11 +26,12 @@ const PlaybookGenerator = ({ niche, userInputs }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="text-center">
-          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-accent" />
-          <p className="text-dark-text-secondary">Generating your personalized playbook...</p>
+      <div className="space-y-4 animate-fade-in">
+        <div className="flex items-center space-x-2 mb-6">
+          <Loader2 className="w-5 h-5 animate-spin text-accent" />
+          <h2 className="text-xl font-semibold">Generating your personalized playbook...</h2>
         </div>
+        <SkeletonPlaybook />
       </div>
     );
   }
